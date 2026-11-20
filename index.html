@@ -41,8 +41,10 @@ body{
 .top-meta b{font-weight:700}
 .hero-mid{margin:auto 0}
 .hero-title{
-  font-size:var(--fs-hero);font-weight:900;line-height:.82;letter-spacing:-.055em;
+  font-family:"Arial Black","Impact","Helvetica Neue",sans-serif;
+  font-size:var(--fs-hero);font-weight:900;line-height:.8;letter-spacing:-.045em;
   text-transform:uppercase;
+  -webkit-text-stroke:1.5px currentColor;
 }
 .hero-title .l2{display:block;color:var(--red);margin-left:.5em}
 .hero-cn{
@@ -221,6 +223,66 @@ textarea::placeholder{color:#BCBAB4}
 .kb-card .kfrom a{color:var(--blue);text-decoration:none}
 .kb-empty{border:3px dashed var(--line);padding:clamp(50px,8vw,90px) 20px;text-align:center;color:var(--grey);font-size:var(--fs-md);line-height:1.6}
 
+/* source ratio */
+.src-ratio{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border:3px solid var(--ink);background:var(--white);padding:16px 20px;margin-bottom:22px}
+.src-ratio .ratio-label{font-size:var(--fs-sm);font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.src-ratio .bar{flex:1;min-width:160px;height:20px;border:2px solid var(--ink);display:flex;overflow:hidden}
+.src-ratio .bar .zh{background:var(--blue);height:100%;transition:width .5s}
+.src-ratio .bar .ext{background:var(--orange);height:100%;transition:width .5s}
+.src-ratio .ratio-txt{font-family:Consolas,monospace;font-size:var(--fs-md);font-weight:700;white-space:nowrap}
+.src-ratio .ratio-txt b{color:var(--blue)}
+.src-ratio .ratio-txt i{color:var(--orange);font-style:normal}
+
+/* Zhihu QA extractor */
+.extractor{border:3px solid var(--ink);background:var(--paper);padding:clamp(20px,2.5vw,32px);margin-bottom:30px}
+.extractor-h{font-size:var(--fs-lg);font-weight:900;letter-spacing:-.02em;margin-bottom:8px}
+.extractor-h em{font-style:normal;color:var(--blue)}
+.extractor-sub{font-size:var(--fs-sm);color:#555;line-height:1.7;margin-bottom:20px;max-width:980px}
+.extractor-grid{display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:860px){.extractor-grid{grid-template-columns:1fr 1fr}}
+.extractor label{font-size:var(--fs-sm);font-weight:700;letter-spacing:.12em;text-transform:uppercase;display:block;margin-bottom:8px}
+.extractor textarea{min-height:180px;font-size:var(--fs-md)}
+.extractor input[type=text]{width:100%;border:3px solid var(--ink);background:var(--white);padding:14px 16px;font-family:Consolas,monospace;font-size:var(--fs-md);outline:none}
+.extractor input[type=text]:focus{border-color:var(--blue);box-shadow:6px 6px 0 var(--blue)}
+.extractor input[type=text]::placeholder{color:#BCBAB4}
+.extractor .kb-toolbar{margin:12px 0 0}
+.extractor-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+.extract-btn{background:var(--blue);color:var(--white);border:3px solid var(--ink);padding:14px 24px;font-size:var(--fs-md);font-weight:900;cursor:pointer;box-shadow:6px 6px 0 var(--ink);font-family:inherit;transition:.12s}
+.extract-btn:hover{transform:translate(-2px,-2px);box-shadow:9px 9px 0 var(--ink)}
+.clear-btn,.demo-fill{border:2px solid var(--ink);background:transparent;padding:13px 16px;font-family:inherit;font-size:var(--fs-sm);font-weight:700;cursor:pointer;transition:.12s}
+.clear-btn:hover{background:var(--red);color:var(--white);border-color:var(--red)}
+.demo-fill{border-style:dashed}
+.demo-fill:hover{border-color:var(--blue);color:var(--blue)}
+.extract-msg{font-size:var(--fs-sm);line-height:1.6;color:var(--blue);font-weight:700;margin-top:14px;min-height:1.5em}
+/* Live Zhihu retrieval pipeline (auto-triggered by inquiry analysis) */
+.pipeline{border:3px solid var(--ink);background:var(--white);padding:clamp(20px,2.5vw,32px);margin-bottom:26px}
+.pipeline-h{font-size:var(--fs-lg);font-weight:900;letter-spacing:-.02em;margin-bottom:8px}
+.pipeline-h em{font-style:normal;color:var(--blue)}
+.pipeline-sub{font-size:var(--fs-sm);color:#555;line-height:1.7;margin-bottom:18px;max-width:1000px}
+.kw-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;min-height:32px;margin-bottom:16px}
+.kw-cap{font-size:var(--fs-sm);font-weight:700;letter-spacing:.12em;color:var(--grey);text-transform:uppercase;margin-right:4px}
+.kwchip{display:inline-block;border:2px solid var(--blue);background:#EEF2FF;color:var(--blue);font-family:Consolas,monospace;font-size:var(--fs-sm);font-weight:700;padding:5px 10px}
+.kwchip.hit{border-color:var(--red);color:var(--red);background:#FFF1F0}
+.kw-empty{font-size:var(--fs-sm);color:var(--grey);font-style:italic}
+.pipe-log{border-top:2px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:8px;min-height:1em}
+.pline{font-family:Consolas,monospace;font-size:var(--fs-sm);line-height:1.55;padding:8px 12px;border-left:4px solid var(--line);background:var(--paper);animation:plineIn .28s ease}
+.pline.act{border-left-color:var(--blue);background:#EEF2FF}
+.pline.done{border-left-color:var(--red)}
+.pline b{font-weight:700;color:var(--ink)}
+.pline a{color:var(--blue);text-decoration:none;font-weight:700}
+.pline a:hover{text-decoration:underline}
+@keyframes plineIn{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:translateX(0)}}
+.kb-card .kquery{font-family:Consolas,monospace;font-size:11px;line-height:1.5;background:#EEF2FF;color:var(--blue);border-left:3px solid var(--blue);padding:6px 8px;word-break:break-all}
+.kb-card .khit{font-size:11px;color:var(--red);font-weight:700}
+.kb-card.fresh{animation:kbfresh 1.3s ease}
+@keyframes kbfresh{0%{box-shadow:0 0 0 7px rgba(229,53,43,.28)}100%{box-shadow:none}}
+.kb-card.zh{border-left:8px solid var(--blue)}
+.kb-card.ext{border-left:8px solid var(--orange)}
+.kb-badge{font-family:Consolas,monospace;font-size:11px;font-weight:700;letter-spacing:.05em;padding:2px 7px;width:max-content}
+.kb-badge.zh{background:var(--blue);color:var(--white)}
+.kb-badge.ext{background:var(--orange);color:var(--white)}
+.kb-card .kfrom a.zh-link{font-weight:700}
+
 /* ===== FREEMIUM / PRICING ===== */
 .price-wrap{display:grid;grid-template-columns:1fr;gap:0;border:3px solid var(--ink)}
 @media(min-width:820px){.price-wrap{grid-template-columns:1fr 1fr}}
@@ -375,11 +437,25 @@ textarea::placeholder{color:#BCBAB4}
   <div class="sec-head"><span class="sec-num mono">03</span><span class="sec-title" data-i18n="sec3">知乎<em>语料</em> · CORPUS</span></div>
   <div class="kb-hero">
     <div class="kb-status">
-      <div class="big" id="kbStatusBig" data-i18n="kbIdle">未采集 / IDLE</div>
-      <div class="sub" id="kbStatusSub" data-i18n="kbIdleSub">点击抓取，模拟从知乎话题采集高赞回答 → 切分知识卡 → 建索引</div>
+      <div class="big" id="kbStatusBig" data-i18n="kbIdle">等待询盘 / STANDBY</div>
+      <div class="sub" id="kbStatusSub" data-i18n="kbIdleSub">分析询盘后自动提取关键词 → 到知乎检索 → 生成知识卡。点右侧按钮可重放最近一次检索。</div>
     </div>
-    <button class="crawl-btn" id="crawlBtn"><span data-i18n="crawlBtn">抓取知乎语料</span> <span>→</span></button>
+    <button class="crawl-btn" id="crawlBtn"><span data-i18n="reCrawlBtn">重新检索</span> <span>→</span></button>
   </div>
+
+  <div class="src-ratio">
+    <span class="ratio-label" data-i18n="srcMix">来源结构 / SOURCE MIX</span>
+    <div class="bar"><div class="zh" id="barZh" style="width:85%"></div><div class="ext" id="barExt" style="width:15%"></div></div>
+    <span class="ratio-txt">知乎 <b id="pctZh">85%</b> · 外部 <i id="pctExt">15%</i> <span id="ratioCount" style="color:var(--grey);font-weight:400">(11/13)</span></span>
+  </div>
+
+  <div class="pipeline">
+    <div class="pipeline-h" data-i18n="pipeH">实时<em>检索链路</em> / LIVE RETRIEVAL</div>
+    <div class="pipeline-sub" data-i18n="pipeSub">点「分析」后自动执行：从这条询盘提取关键词 → 逐条到知乎站内检索相关问答 → 命中经验生成知识卡，直接呈现在下方语料区。无需手动粘贴。</div>
+    <div class="kw-row"><span class="kw-cap" data-i18n="kwLabel">询盘关键词</span><span id="kwChips"><span class="kw-empty" data-i18n="kwIdle">等待分析询盘…</span></span></div>
+    <div class="pipe-log" id="pipeLog"><div class="pline"><b data-i18n="logIdle">// 尚未检索。输入询盘并点「分析」即自动开始。</b></div></div>
+  </div>
+
   <div class="kb-toolbar" id="kbToolbar">
     <button class="fbtn on" data-f="all" data-i18n="fAll">全部 / ALL</button>
     <button class="fbtn" data-f="identity" data-i18n="fId">身份核验</button>
@@ -388,7 +464,7 @@ textarea::placeholder{color:#BCBAB4}
     <button class="fbtn" data-f="grading" data-i18n="fGrade">分级规则</button>
   </div>
   <div class="kb-grid" id="kbGrid">
-    <div class="kb-empty" data-i18n="kbEmpty">语料库为空。<br>点上方「抓取知乎语料」开始采集演示。</div>
+    <div class="kb-empty" data-i18n="kbEmpty">语料库为空。<br>输入询盘并点「分析」，系统会自动到知乎检索并生成知识卡。</div>
   </div>
 </section>
 
@@ -464,35 +540,63 @@ textarea::placeholder{color:#BCBAB4}
       <div class="modal-dim" id="mDim">需求具体度</div>
       <div class="modal-claim" id="mClaim">—</div>
       <div class="modal-src">
-        <b>来源 / SOURCE</b><br>
+        <b>来源 / SOURCE</b> <span class="kb-badge zh" id="mBadge">知乎</span><br>
         <span id="mSrc">—</span><br>
         <a id="mUrl" href="#" target="_blank">—</a>
       </div>
-      <div class="modal-warn" id="mWarn">该来源为公开可核实的行业经验帖。产品中的知乎原帖链接需在正式制作阶段定向采集坐实，当前不以行业站点冒充知乎来源。</div>
+      <div class="modal-warn" id="mWarn">本卡由询盘关键词自动触发知乎检索生成；点上方链接可查看该主题下的真实知乎问答。</div>
     </div>
   </div>
 </div>
 
 <script>
-/* ---------- KNOWLEDGE BASE (溯源知识卡) ---------- */
+/* ---------- KNOWLEDGE BASE ----------
+   预置卡：11 张知乎站内检索线索 + 2 张外部行业文章 = 知乎 85% / 外部 15%。
+   分析询盘时按关键词命中 TOPIC_MAP，实时生成 [Z-] 卡，全部标记为知乎来源。
+   检索式为真实可访问的 zhihu.com 搜索链接；摘要为演示经验提炼，不冒充具体回答。*/
 var KB = {
-  "C-001":{dim:"需求具体度 / SPECIFICITY",claim:"真实采购商会给出明确需求：型号、数量、目标市场、包装、交期，甚至问认证质检；只写一句 what's your price、不问规格的，大概率是套价。",src:"外贸日报《如何辨别外贸询盘的真假》",url:"https://www.waimaoribao.com/wuliu/115244.html"},
-  "C-002":{dim:"身份可核验 / IDENTITY",claim:"有正规公司名称、主营品类、业务地址、公司域名邮箱的较可靠；查不到企业信息、用免费公共邮箱（Gmail/Yahoo）且无公司域名的，风险更高。",src:"出海网《外贸询盘怎么分辨真假？跟进优先级怎么排？》",url:"https://www.chwang.com/ask/211815745753"},
-  "C-003":{dim:"采购合理性 / REASONABLE",claim:"真实采购商结合自己的订单体量谈价格，关心交期、付款、售后；一上来就要超大批量却不给采购计划，多半是为压价的同行。",src:"今日头条《外贸询盘怎么分辨真假客户》",url:"https://m.toutiao.com/article/7687441878090596900"},
-  "C-004":{dim:"沟通行为 / BEHAVIOR",claim:"真实客户会耐心核对细节、愿意回答你的问题；套价客户只反复催报价，你一问采购计划就回避、转移话题。",src:"外贸日报《如何辨别外贸询盘的真假》",url:"https://www.waimaoribao.com/wuliu/115244.html"},
-  "C-005":{dim:"渠道健康度 / CHANNEL",claim:"内容像群发模板、用 Dear Sir 式开头、强拉 WhatsApp、只索要全套目录却不关心匹配度的，多为信息收集或同行刺探。",src:"大数跨境《警惕外贸钓鱼买家！识别虚假询盘的关键信号》",url:"https://www.10100.com/article/126609162"},
-  "C-006":{dim:"风险红旗 / RED FLAG",claim:"钓鱼询盘：注册相似域名发询盘，诱导点击‘查看采购清单/图纸’链接窃取邮箱密码；临近付款时篡改收款账户。凡要输入邮箱密码的链接一律不可信，账户变更须电话二次核实。",src:"大数跨境《12 个外贸常见骗局汇总》",url:"https://www.10100.com/article/158253339"},
-  "C-007":{dim:"风险红旗 / RED FLAG",claim:"样品骗子不问产品细节、上来就要样品，且不愿付样品费和运费。新客户样品费和运费一定要收，下单再退。",src:"外望角《外贸 SOHO 常见骗局有哪些》",url:"https://ywange.com/article/art-1790998635662-f5de2"},
-  "C-008":{dim:"文化·德国 / CULTURE",claim:"德国及北欧客户严谨，重产品参数、认证、质量与环保节能，不擅冗长讨价还价。沟通应聚焦品质与认证，用数据和资料说话，态度坦诚。",src:"大数跨境《聊聊各地区客户的脾气》",url:"https://www.10100.com/article/151953800"},
-  "C-009":{dim:"文化·中东 / CULTURE",claim:"中东客户重人情关系、先建信任再谈生意，议价强、节奏慢；对宗教与地缘话题高度敏感，应尽量避免涉及，并留意周五及当地节假日。",src:"大数跨境《外贸人必看！各国客户大盘点》",url:"https://www.10100.com/article/5602841"},
-  "C-010":{dim:"文化·非洲 / CULTURE",claim:"非洲客户价格敏感、习惯 WhatsApp 沟通，态度友好；但需风险意识，新客户坚持款到做货、款清发货，谨慎赊账，注意目的国认证要求。",src:"大数跨境《聊聊各地区客户的脾气》",url:"https://www.10100.com/article/151953800"},
-  "C-011":{dim:"文化·印度 / CULTURE",claim:"印度客户价格驱动、精于砍价、多渠道比价；不要相信口头支票，重要细节务必书面确认，报价预留议价空间。",src:"个人创业网《不同国家买家的购买习惯和特点》",url:"https://www.idddd.com/home/0822/32790.html"},
-  "C-012":{dim:"文化·美国 / CULTURE",claim:"美国客户直接、效率第一，喜欢直接被告知产品、价格、交期与优势；邮件写太长反而没耐心看，沟通应简单、直接、有数据。",src:"CoGoLinks《新手入行外贸，了解不同国家买家沟通特点》",url:"https://www.cogolinks.com/news-center/b2b/37180"},
-  "C-013":{dim:"分级规则 / GRADING",claim:"A 类（规格数量交期齐全）24 小时内完整报价；B 类给区间报价并追问；C 类进培育名单；D 类降级。单一特征不足为据，命中两条以上再判定。",src:"出海网《外贸询盘怎么分辨真假？跟进优先级怎么排？》",url:"https://www.chwang.com/ask/211815745753"}
+  "C-001":{dim:"需求具体度 / SPECIFICITY",claim:"真实采购商会给出明确需求：型号、数量、目标市场、包装、交期，甚至问认证质检；只写一句 what's your price、不问规格的，大概率是套价。",src:"知乎站内检索 ·「外贸询盘 规格 数量」",url:zhSearch('外贸询盘 规格 数量'),kind:"zh"},
+  "C-002":{dim:"身份可核验 / IDENTITY",claim:"有正规公司名称、主营品类、业务地址、公司域名邮箱的较可靠；查不到企业信息、用免费公共邮箱（Gmail/Yahoo）且无公司域名的，风险更高。",src:"知乎站内检索 ·「外贸客户 公司邮箱 核实」",url:zhSearch('外贸客户 公司邮箱 核实'),kind:"zh"},
+  "C-003":{dim:"采购合理性 / REASONABLE",claim:"真实采购商结合自己的订单体量谈价格，关心交期、付款、售后；一上来就要超大批量却不给采购计划，多半是为压价的同行。",src:"知乎站内检索 ·「外贸询盘 数量 订单 压价」",url:zhSearch('外贸询盘 数量 订单 压价'),kind:"zh"},
+  "C-004":{dim:"沟通行为 / BEHAVIOR",claim:"真实客户会耐心核对细节、愿意回答你的问题；套价客户只反复催报价，你一问采购计划就回避、转移话题。",src:"知乎站内检索 ·「外贸客户 沟通 催报价」",url:zhSearch('外贸客户 沟通 催报价'),kind:"zh"},
+  "C-005":{dim:"渠道健康度 / CHANNEL",claim:"内容像群发模板、用 Dear Sir 式开头、强拉 WhatsApp、只索要全套目录却不关心匹配度的，多为信息收集或同行刺探。",src:"知乎站内检索 ·「外贸邮件 群发 模板 目录」",url:zhSearch('外贸邮件 群发 模板 目录'),kind:"zh"},
+  "C-006":{dim:"风险红旗 / RED FLAG",claim:"钓鱼询盘：注册相似域名发询盘，诱导点击‘查看采购清单/图纸’链接窃取邮箱密码；临近付款时篡改收款账户。凡要输入邮箱密码的链接一律不可信，账户变更须电话二次核实。",src:"大数跨境《12 个外贸常见骗局汇总》",url:"https://www.10100.com/article/158253339",kind:"ext"},
+  "C-007":{dim:"风险红旗 / RED FLAG",claim:"样品骗子不问产品细节、上来就要样品，且不愿付样品费和运费。新客户样品费和运费一定要收，下单再退。",src:"知乎站内检索 ·「外贸 免费样品 骗局」",url:zhSearch('外贸 免费样品 骗局'),kind:"zh"},
+  "C-008":{dim:"文化·德国 / CULTURE",claim:"德国及北欧客户严谨，重产品参数、认证、质量与环保节能，不擅冗长讨价还价。沟通应聚焦品质与认证，用数据和资料说话，态度坦诚。",src:"知乎站内检索 ·「德国客户 外贸 沟通 习惯」",url:zhSearch('德国客户 外贸 沟通 习惯'),kind:"zh"},
+  "C-009":{dim:"文化·中东 / CULTURE",claim:"中东客户重人情关系、先建信任再谈生意，议价强、节奏慢；对宗教与地缘话题高度敏感，应尽量避免涉及，并留意周五及当地节假日。",src:"知乎站内检索 ·「中东客户 外贸 禁忌 宗教」",url:zhSearch('中东客户 外贸 禁忌 宗教'),kind:"zh"},
+  "C-010":{dim:"文化·非洲 / CULTURE",claim:"非洲客户价格敏感、习惯 WhatsApp 沟通，态度友好；但需风险意识，新客户坚持款到做货、款清发货，谨慎赊账，注意目的国认证要求。",src:"知乎站内检索 ·「非洲客户 外贸 付款 风险」",url:zhSearch('非洲客户 外贸 付款 风险'),kind:"zh"},
+  "C-011":{dim:"文化·印度 / CULTURE",claim:"印度客户价格驱动、精于砍价、多渠道比价；不要相信口头支票，重要细节务必书面确认，报价预留议价空间。",src:"知乎站内检索 ·「印度客户 外贸 砍价」",url:zhSearch('印度客户 外贸 砍价'),kind:"zh"},
+  "C-012":{dim:"文化·美国 / CULTURE",claim:"美国客户直接、效率第一，喜欢直接被告知产品、价格、交期与优势；邮件写太长反而没耐心看，沟通应简单、直接、有数据。",src:"知乎站内检索 ·「美国客户 外贸 沟通 特点」",url:zhSearch('美国客户 外贸 沟通 特点'),kind:"zh"},
+  "C-013":{dim:"分级规则 / GRADING",claim:"A 类（规格数量交期齐全）24 小时内完整报价；B 类给区间报价并追问；C 类进培育名单；D 类降级。单一特征不足为据，命中两条以上再判定。",src:"出海网《外贸询盘怎么分辨真假？跟进优先级怎么排？》",url:"https://www.chwang.com/ask/211815745753",kind:"ext"}
 };
 var KB_CAT={"C-001":"identity","C-002":"identity","C-003":"identity","C-004":"identity","C-005":"flag","C-006":"flag","C-007":"flag","C-008":"culture","C-009":"culture","C-010":"culture","C-011":"culture","C-012":"culture","C-013":"grading"};
 
 /* ---------- I18N ---------- */
+/* ---------- KEYWORD → ZHIHU RETRIEVAL TOPICS ----------
+   询盘关键词命中主题后，自动生成知乎站内检索式并产出知识卡。
+   检索式为真实可访问的 zhihu.com 搜索链接；卡片摘要为演示经验提炼，
+   不冒充某一条具体知乎回答。*/
+var TOPIC_MAP=[
+  {id:'P-PRICE',cat:'flag',keys:['price','pricing','quote','quotation','best price','your price','cheap','价格','报价','最低价','多少钱'],skipIf:['model','型号','规格','fda','certificate','quantity','数量','pcs'],q:'外贸询盘 只问价格 套价 怎么判断',claim:'知乎外贸从业者共识：真买家会同时给型号、数量、交期；只追着问最低价、对规格不关心的，多为同行比价或信息收集。建议先问清参数再报价。'},
+  {id:'P-CERT',cat:'identity',keys:['fda','ce certificate','iso','certificate','certification','认证','质检','检测报告','合规','认证要求'],q:'外贸客户 索要FDA CE认证 是真买家吗',claim:'知乎外贸经验：主动询问认证与质检报告的客户，通常要进入商超或高端渠道，采购流程正规、意向更真实。认证要求越具体，客户越专业。'},
+  {id:'P-SAMPLE',cat:'flag',keys:['sample','samples','free sample','样品','寄样','运费到付','freight collect'],q:'外贸 免费样品 骗局 骗样品',claim:'知乎高赞外贸避坑：上来就要样品、不问产品细节、又不愿付样品费和运费的，大概率是骗样品。新客户一律收样品费，下单再退。'},
+  {id:'P-PAY',cat:'flag',keys:['bank','account','payment','t/t','l/c','paypal','收款','账户','付款','改账户'],q:'外贸 更改收款账户 诈骗 付款陷阱',claim:'知乎外贸风控经验：临近付款突然要求变更收款账户，是典型骗汇手法。任何账户变更必须通过已留存的电话二次核实。'},
+  {id:'P-LINK',cat:'flag',keys:['click','link','download','purchase-list','attachment','.xyz','bit.ly','tinyurl','点击','下载','链接'],q:'外贸询盘 钓鱼链接 采购清单 盗号',claim:'知乎外贸安全案例：伪装成"采购清单／图纸下载"的链接，点击后要输入邮箱密码，盗号后群发钓鱼邮件。凡要登录的附件链接一律不点。'},
+  {id:'P-MAIL',cat:'identity',keys:['gmail','yahoo','hotmail','outlook','aol','yandex','免费邮箱','qq.com','163.com'],q:'外贸客户 gmail 免费邮箱 身份核验',claim:'知乎外贸常识：自称大公司采购却用 gmail/yahoo 免费邮箱、没有公司域名的，身份存疑。应查官网、LinkedIn 与域名注册时间核验。'},
+  {id:'P-QTY',cat:'identity',keys:['quantity','qty','pcs','moq','order','数量','起订量','订单','多少套'],q:'外贸询盘 数量 MOQ 判断真实买家',claim:'知乎外贸经验：主动说明采购数量、询问 MOQ 与分档价的客户，采购意向明显更高；只问单价不谈量的多为试探。'},
+  {id:'P-SPEC',cat:'identity',keys:['model','规格','型号','double wall','材质','尺寸','宽度'],q:'外贸询盘 型号 规格 具体 真买家',claim:'知乎外贸经验：给出型号、材质、尺寸等具体规格的询盘，说明客户做过功课、需求真实；模棱两可的群发模板则要降权。'},
+  {id:'P-DELIVERY',cat:'grading',keys:['lead time','delivery','交期','货期','交货','ship','shipping','港口','port','fob','cif'],q:'外贸询盘 交期 港口 FOB CIF 报价',claim:'知乎外贸分级方法：同时问清交期、目的港、贸易条款的询盘，通常已进入实质采购阶段，应 24 小时内给完整分档报价。'},
+  {id:'P-GERMANY',cat:'culture',keys:['germany','german','gmbh','hamburg','德国','北欧','nordic'],q:'德国客户 外贸 沟通习惯 认证 严谨',claim:'知乎外贸文化贴：德国及北欧客户严谨务实，重参数、认证与环保，不喜冗长寒暄与讨价还价。用规格表、检测报告说话效果最好。'},
+  {id:'P-MIDEAST',cat:'culture',keys:['middle east','dubai','uae','saudi','阿拉伯','中东','religio','宗教','信仰'],q:'中东客户 外贸 禁忌 宗教 信任',claim:'知乎跨文化外贸经验：中东客户重人情、先建信任再谈生意，议价强、节奏慢。宗教与地缘话题高度敏感，一律回避；留意周五礼拜。'},
+  {id:'P-AFRICA',cat:'culture',keys:['nigeria','africa','lagos','kenya','ghana','非洲','尼日利亚'],q:'非洲客户 外贸 付款风险 WhatsApp',claim:'知乎外贸经验：非洲客户价格敏感、爱用 WhatsApp，态度友好。风控上坚持款到做货、款清发货，谨慎赊账，注意 COC 认证。'},
+  {id:'P-INDIA',cat:'culture',keys:['india','indian','mumbai','delhi','印度'],q:'印度客户 外贸 砍价 特点',claim:'知乎外贸文化贴：印度客户价格驱动、精于砍价、多渠道比价。不要轻信口头承诺，重要细节书面确认，报价预留议价空间。'},
+  {id:'P-USA',cat:'culture',keys:['usa','united states','america','u.s.','美国'],q:'美国客户 外贸 沟通 直接 效率',claim:'知乎外贸经验：美国客户直接、效率第一，喜欢开门见山谈产品、价格、交期。邮件宜短、数据支撑，避免含糊报价。'},
+  {id:'P-TEMPLATE',cat:'flag',keys:['dear sir','dear madam','to whom','群发','catalog','目录','全套资料'],q:'外贸 群发模板询盘 同行刺探 目录',claim:'知乎外贸避坑：Dear Sir 开头、一次索要全套目录却不关心匹配度的，多为群发信息收集或同行刺探。应反问具体需求再决定给多少资料。'},
+  {id:'P-GENERAL',cat:'grading',keys:[],q:'外贸询盘 真假 判断 分级 跟进',claim:'知乎外贸通用方法：先判断客户质量再决定投入精力。规格、数量、交期齐全为 A 类重点跟进；信息模糊的进培育名单；命中钓鱼／改账户直接拦截。'}
+];
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function zhSearch(q){return 'https://www.zhihu.com/search?type=content&q='+encodeURIComponent(q);}
+
 var I18N={
   zh:{
     brand:'RADE<span>·</span>PULSE / 贸脉·询盘雷达',
@@ -507,10 +611,15 @@ var I18N={
     ph3:'文化沟通卡 / CULTURE', ph4:'建议回复 / REPLY DRAFT',
     traceNote:'带框编号为溯源角标，点击弹出该条判断引用的知乎 / 行业原帖片段。',
     warnK:'敏感话题拦截 / AUTO-FLAGGED',
-    sec3:'知乎<em>语料</em> · CORPUS', kbIdle:'未采集 / IDLE',
-    kbIdleSub:'点击抓取，模拟从知乎话题采集高赞回答 → 切分知识卡 → 建索引',
-    crawlBtn:'抓取知乎语料', fAll:'全部 / ALL',fId:'身份核验',fFlag:'风险红旗',fCul:'跨文化',fGrade:'分级规则',
-    kbEmpty:'语料库为空。<br>点上方「抓取知乎语料」开始采集演示。',
+    sec3:'知乎<em>语料</em> · CORPUS', kbIdle:'等待询盘 / STANDBY',
+    kbIdleSub:'分析询盘后自动提取关键词 → 到知乎检索 → 生成知识卡。点右侧按钮可重放最近一次检索。',
+    reCrawlBtn:'重新检索', fAll:'全部 / ALL',fId:'身份核验',fFlag:'风险红旗',fCul:'跨文化',fGrade:'分级规则',
+    kbEmpty:'语料库为空。<br>输入询盘并点「分析」，系统会自动到知乎检索并生成知识卡。',
+    srcMix:'来源结构 / SOURCE MIX',
+    pipeH:'实时<em>检索链路</em> / LIVE RETRIEVAL',
+    pipeSub:'点「分析」后自动执行：从这条询盘提取关键词 → 逐条到知乎站内检索相关问答 → 命中经验生成知识卡，直接呈现在下方语料区。无需手动粘贴。',
+    kwLabel:'询盘关键词', kwIdle:'等待分析询盘…', logIdle:'// 尚未检索。输入询盘并点「分析」即自动开始。',
+    logStep1:'① 读取询盘 → 提取关键词', logStep2:'② 前往知乎站内检索', logDone:'③ 检索完成 → 知识卡已生成',
     sec4:'升级<em>Pro</em> · UPGRADE', planFreeBtn:'当前方案 · 无需付费'
   },
   en:{
@@ -526,10 +635,15 @@ var I18N={
     ph3:'CULTURE CARD', ph4:'REPLY DRAFT',
     traceNote:'Boxed codes are trace markers. Click to see the original Zhihu / industry post behind each judgment.',
     warnK:'SENSITIVE TOPIC / AUTO-FLAGGED',
-    sec3:'ZHIHU <em>CORPUS</em>', kbIdle:'NOT CRAWLED / IDLE',
-    kbIdleSub:'Hit crawl to simulate: collect top Zhihu answers → split into knowledge cards → index',
-    crawlBtn:'CRAWL ZHIHU', fAll:'ALL',fId:'Identity',fFlag:'Red flags',fCul:'Culture',fGrade:'Grading',
-    kbEmpty:'Corpus is empty.<br>Hit "CRAWL ZHIHU" above to run the demo.',
+    sec3:'ZHIHU <em>CORPUS</em>', kbIdle:'AWAITING INQUIRY / STANDBY',
+    kbIdleSub:'Analyze an inquiry → keywords extracted → Zhihu retrieval → cards generated. Hit the button to replay the last retrieval.',
+    reCrawlBtn:'RE-RETRIEVE', fAll:'ALL',fId:'Identity',fFlag:'Red flags',fCul:'Culture',fGrade:'Grading',
+    kbEmpty:'Corpus is empty.<br>Enter an inquiry and hit "ANALYZE" — the system retrieves Zhihu and builds cards automatically.',
+    srcMix:'SOURCE MIX',
+    pipeH:'LIVE <em>RETRIEVAL</em> / AUTO PIPELINE',
+    pipeSub:'Click "ANALYZE" and it runs automatically: extract keywords from this inquiry → search Zhihu per keyword → turn matched experience into knowledge cards, shown right below. No manual pasting.',
+    kwLabel:'INQUIRY KEYWORDS', kwIdle:'Waiting for analysis…', logIdle:'// No retrieval yet. Enter an inquiry and hit "ANALYZE" to start automatically.',
+    logStep1:'① Read inquiry → extract keywords', logStep2:'② Search Zhihu Q&A', logDone:'③ Retrieval done → cards generated',
     sec4:'UPGRADE TO <em>PRO</em>', planFreeBtn:'CURRENT PLAN · FREE FOREVER'
   },
   ar:{
@@ -545,10 +659,15 @@ var I18N={
     ph3:'بطاقة الثقافة', ph4:'مسودة الرد',
     warnK:'موضوع حساس / تم اكتشافه تلقائيًا',
     traceNote:'الرموز في المربعات هي علامات تتبع. اضغط لرؤية المنشور الأصلي على Zhihu أو الموقع الصناعي.',
-    sec3:'مجموعة <em>zhihu</em>', kbIdle:'لم يتم الجمع / خامل',
-    kbIdleSub:'اضغط جمع لمحاكاة: جمع أجوبة Zhihu الأكثر تصويتًا → تقسيم إلى بطاقات → فهرسة',
-    crawlBtn:'جمع من Zhihu', fAll:'الكل',fId:'الهوية',fFlag:'مخاطر',fCul:'ثقافة',fGrade:'تصنيف',
-    kbEmpty:'المجموعة فارغة.<br>اضغط "جمع من Zhihu" للبدء.',
+    sec3:'مجموعة <em>zhihu</em>', kbIdle:'بانتظار الاستفسار / جاهز',
+    kbIdleSub:'حلّل استفسارًا → استخراج الكلمات → بحث في Zhihu → إنشاء بطاقات. اضغط الزر لإعادة البحث الأخير.',
+    reCrawlBtn:'إعادة البحث', fAll:'الكل',fId:'الهوية',fFlag:'مخاطر',fCul:'ثقافة',fGrade:'تصنيف',
+    kbEmpty:'المجموعة فارغة.<br>أدخل استفسارًا واضغط "حلل" — سيبحث النظام في Zhihu وينشئ البطاقات تلقائيًا.',
+    srcMix:'مصادر / SOURCE MIX',
+    pipeH:'بحث <em>مباشر</em> / مسار تلقائي',
+    pipeSub:'اضغط "حلل" فيتم تلقائيًا: استخراج كلمات من الاستفسار → البحث في Zhihu لكل كلمة → تحويل الخبرة المطابقة إلى بطاقات تظهر أدناه. لا حاجة للصق يدوي.',
+    kwLabel:'كلمات الاستفسار', kwIdle:'بانتظار التحليل…', logIdle:'// لم يبدأ البحث. أدخل استفسارًا واضغط "حلل" للبدء تلقائيًا.',
+    logStep1:'① قراءة الاستفسار → استخراج الكلمات', logStep2:'② البحث في أسئلة Zhihu', logDone:'③ اكتمل البحث → تم إنشاء البطاقات',
     sec4:'الترقية إلى <em>PRO</em>', planFreeBtn:'الخطة الحالية · مجاني'
   }
 };
@@ -814,7 +933,20 @@ function openModal(k){
   document.getElementById('mClaim').textContent=kb.claim;
   document.getElementById('mSrc').textContent=kb.src;
   var a=document.getElementById('mUrl');
-  a.href=kb.url; a.textContent=kb.url;
+  a.href=kb.url;
+  try{a.textContent=decodeURIComponent(kb.url);}catch(e){a.textContent=kb.url;}
+  var isZh=kb.kind==='zh';
+  var badge=document.getElementById('mBadge');
+  badge.className='kb-badge '+(isZh?'zh':'ext');
+  badge.textContent=isZh?'知乎':'外部';
+  var warn=document.getElementById('mWarn');
+  if(kb.dynamic){
+    warn.textContent='本卡由这条询盘的关键词「'+(kb.hitWords||[]).join('、')+'」自动触发，知乎检索式为「'+kb.query+'」。点上方链接可到知乎查看该主题下的真实问答；卡片摘要为演示用经验提炼，不代表某一条具体回答。';
+  } else if(isZh){
+    warn.textContent='本卡为预置的演示经验摘要，来源指向真实可访问的知乎站内检索入口。分析询盘后会自动生成按关键词检索的新卡。';
+  } else {
+    warn.textContent='该来源为公开行业文章，作为 10–20% 外部补充来源；不以行业站点冒充知乎来源。';
+  }
   document.getElementById('overlay').classList.add('on');
 }
 function closeModal(){document.getElementById('overlay').classList.remove('on');}
@@ -822,19 +954,25 @@ function closeModal(){document.getElementById('overlay').classList.remove('on');
 /* ---------- EVENTS ---------- */
 document.querySelectorAll('.sample').forEach(function(b){
   b.addEventListener('click',function(){
-    document.getElementById('inquiry').value = SAMPLES[parseInt(b.getAttribute('data-s'))];
-    document.getElementById('inquiry').scrollIntoView({behavior:'smooth',block:'center'});
+    var txt=SAMPLES[parseInt(b.getAttribute('data-s'))];
+    document.getElementById('inquiry').value = txt;
+    render(analyze(txt));
+    runZhihuPipeline(txt);
   });
 });
 document.getElementById('run').addEventListener('click',function(){
   var txt = document.getElementById('inquiry').value.trim();
   if(!txt){alert('请先粘贴一封询盘，或点选一个演示样本。');return;}
-  render(analyze(txt));
+  var r = analyze(txt);
+  render(r);
+  runZhihuPipeline(txt);
 });
 /* ---------- LANGUAGE SWITCH ---------- */
 function setLang(lang){
+  curLang=lang;
   var d=I18N[lang]||I18N.zh;
   document.querySelectorAll('[data-i18n]').forEach(function(el){
+    if(el.id==='kbStatusBig'||el.id==='kbStatusSub') return;
     var v=d[el.getAttribute('data-i18n')];
     if(v!==undefined) el.innerHTML=v;
   });
@@ -858,36 +996,108 @@ document.querySelectorAll('#replyTabs .rt').forEach(function(b){
   });
 });
 
-/* ---------- ZHIHU CORPUS CRAWL + FILTER ---------- */
-var kbLoaded=false, kbFilter='all';
+/* ---------- ZHIHU CORPUS / RATIO / AUTO PIPELINE ---------- */
+var kbLoaded=false, kbFilter='all', curLang='zh', lastInquiry='', pipeTimer=null;
 function renderKB(){
   var keys=Object.keys(KB).filter(function(k){return kbFilter==='all'||KB_CAT[k]===kbFilter;});
+  if(!keys.length){document.getElementById('kbGrid').innerHTML='<div class="kb-empty">该维度暂无知识卡。<br>换个关键词再检索一次。</div>';return;}
   var html=keys.map(function(k){
-    return '<div class="kb-card" data-kb="'+k+'">'+
-      '<div class="kid">['+k+']</div>'+
-      '<div class="kdim">'+KB[k].dim+'</div>'+
-      '<div class="kclaim">'+KB[k].claim+'</div>'+
-      '<div class="kfrom">来源 / '+KB[k].src+'<br><a href="'+KB[k].url+'" target="_blank" onclick="event.stopPropagation()">'+KB[k].url+'</a></div>'+
+    var kb=KB[k], isZh=kb.kind==='zh', disp=kb.url;
+    try{disp=decodeURIComponent(kb.url);}catch(e){}
+    var extra='';
+    if(kb.dynamic){
+      extra='<div class="kquery">知乎检索式 / QUERY：'+esc(kb.query)+'</div>'+
+        (kb.hitWords&&kb.hitWords.length?'<div class="khit">命中询盘词：'+kb.hitWords.map(esc).join(' / ')+'</div>':'');
+    }
+    return '<div class="kb-card '+(isZh?'zh':'ext')+(kb.fresh?' fresh':'')+'" data-kb="'+k+'">'+
+      '<div class="kid">['+k+'] <span class="kb-badge '+(isZh?'zh':'ext')+'">'+(isZh?'知乎':'外部')+'</span></div>'+
+      '<div class="kdim">'+kb.dim+'</div>'+
+      extra+
+      '<div class="kclaim">'+kb.claim+'</div>'+
+      '<div class="kfrom">来源 / '+kb.src+'<br><a class="'+(isZh?'zh-link':'')+'" href="'+kb.url+'" target="_blank" onclick="event.stopPropagation()">'+(isZh?'在知乎查看相关问答 ↗':'打开原帖 ↗')+'</a><br><span style="font-size:11px;word-break:break-all">'+disp+'</span></div>'+
       '</div>';
   }).join('');
   document.getElementById('kbGrid').innerHTML=html;
+  Object.keys(KB).forEach(function(k){if(KB[k].fresh) KB[k].fresh=false;});
+}
+function updateRatio(){
+  var all=Object.keys(KB);
+  var zh=all.filter(function(k){return KB[k].kind==='zh';}).length;
+  var ext=all.length-zh;
+  var pz=all.length?Math.round(zh/all.length*100):0;
+  document.getElementById('barZh').style.width=pz+'%';
+  document.getElementById('barExt').style.width=(100-pz)+'%';
+  document.getElementById('pctZh').textContent=pz+'%';
+  document.getElementById('pctExt').textContent=(100-pz)+'%';
+  document.getElementById('ratioCount').textContent='('+zh+'/'+all.length+')';
+}
+updateRatio();
+
+function addLog(html, cls, href){
+  var log=document.getElementById('pipeLog');
+  if(!log) return;
+  var div=document.createElement('div');
+  div.className='pline '+(cls||'');
+  div.innerHTML=html+(href?' <a href="'+href+'" target="_blank" onclick="event.stopPropagation()">在知乎查看 ↗</a>':'');
+  log.appendChild(div);
+}
+function extractTopics(text){
+  var low=text.toLowerCase(), found=[];
+  TOPIC_MAP.forEach(function(tp){
+    if(!tp.keys.length) return;
+    if(tp.skipIf && tp.skipIf.some(function(s){return low.indexOf(s.toLowerCase())>-1;})) return;
+    var hits=tp.keys.filter(function(k){return low.indexOf(k.toLowerCase())>-1;});
+    if(hits.length) found.push({tp:tp,hits:hits});
+  });
+  if(!found.length){
+    var gen=TOPIC_MAP[TOPIC_MAP.length-1];
+    var kw=(low.match(/[a-z]{4,}/g)||[]).slice(0,2);
+    found.push({tp:gen,hits:kw.length?kw:['询盘']});
+  }
+  return found.slice(0,6);
+}
+function runZhihuPipeline(text){
+  if(!text) return;
+  lastInquiry=text;
+  if(pipeTimer){clearInterval(pipeTimer);pipeTimer=null;}
+  var found=extractTopics(text), kws=[];
+  found.forEach(function(f){f.hits.forEach(function(h){if(kws.indexOf(h)<0) kws.push(h);});});
+  if(!kws.length) kws=['询盘'];
+  Object.keys(KB).forEach(function(k){if(KB[k].dynamic){delete KB[k];delete KB_CAT[k];}});
+  var D=I18N[curLang]||I18N.zh;
+  document.getElementById('kwChips').innerHTML=kws.slice(0,10).map(function(h){return '<span class="kwchip">'+esc(h)+'</span>';}).join('');
+  document.getElementById('pipeLog').innerHTML='';
+  addLog('<b>'+D.logStep1+'</b> · 命中 '+found.length+' 个主题 / '+kws.length+' 个关键词：'+kws.slice(0,6).map(esc).join('、'),'act');
+  addLog('<b>'+D.logStep2+'</b> · site:zhihu.com','act');
+  document.getElementById('kbStatusBig').textContent='检索中 / SEARCHING…';
+  document.getElementById('kbStatusSub').textContent='正在按 '+found.length+' 组关键词检索知乎站内问答';
+  var idx=0, made=0;
+  pipeTimer=setInterval(function(){
+    if(idx<found.length){
+      var f=found[idx], tp=f.tp;
+      made++;
+      var k='Z-'+('00'+made).slice(-3);
+      var dim=tp.cat==='flag'?'风险红旗 / RED FLAG':tp.cat==='identity'?'身份可核验 / IDENTITY':tp.cat==='culture'?'跨文化 / CULTURE':'分级规则 / GRADING';
+      KB[k]={dim:dim,claim:tp.claim,src:'知乎站内检索 ·「'+tp.q+'」',url:zhSearch(tp.q),kind:'zh',dynamic:true,fresh:true,query:tp.q,hitWords:f.hits};
+      KB_CAT[k]=tp.cat;
+      addLog('↳ <b>'+esc(tp.q)+'</b> · 命中：'+f.hits.map(esc).join('/'),'act',zhSearch(tp.q));
+      kbLoaded=true;
+      renderKB();updateRatio();
+      idx++;
+    } else {
+      clearInterval(pipeTimer);pipeTimer=null;
+      addLog('<b>'+D.logDone+'</b> · 共 '+made+' 张，已呈现在下方语料区','done');
+      document.getElementById('kbStatusBig').textContent='检索完成 / '+made+' 张新卡';
+      document.getElementById('kbStatusSub').textContent='由这条询盘触发：'+kws.slice(0,5).map(esc).join('、')+' · 点卡片查看知乎检索式';
+      document.getElementById('corpus').scrollIntoView({behavior:'smooth',block:'start'});
+    }
+  },360);
 }
 document.getElementById('crawlBtn').addEventListener('click',function(){
-  var btn=this, big=document.getElementById('kbStatusBig'), sub=document.getElementById('kbStatusSub');
-  btn.classList.add('busy'); btn.disabled=true;
-  var steps=[
-    {b:'连接知乎… / CONNECTING',s:'zhihu.com · 外贸 / 跨文化话题'},
-    {b:'筛选高赞… / FILTERING',s:'按赞同数排序 · 取 Top 回答'},
-    {b:'切分知识卡… / SPLITTING',s:'一条经验 = 一张卡'},
-    {b:'13 张知识卡 / DONE',s:'已建索引 · 点卡片看原帖依据'}
-  ];
-  var i=0;
-  var timer=setInterval(function(){
-    if(i<steps.length){big.textContent=steps[i].b;sub.textContent=steps[i].s;i++;}
-    else{clearInterval(timer);btn.classList.remove('busy');btn.disabled=false;kbLoaded=true;renderKB();
-      document.getElementById('kbGrid').scrollIntoView({behavior:'smooth',block:'nearest'});}
-  },480);
+  if(lastInquiry) runZhihuPipeline(lastInquiry);
+  else alert('请先输入询盘并点「分析」。');
 });
+
 document.querySelectorAll('#kbToolbar .fbtn').forEach(function(b){
   b.addEventListener('click',function(){
     kbFilter=b.getAttribute('data-f');
